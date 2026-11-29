@@ -1,7 +1,6 @@
 ---
 title: Yazi
-description:
-  Blazing fast terminal file manager written in Rust, based on async I/O
+description: Blazing fast terminal file manager written in Rust, based on async I/O
 author: Rico Berger
 keywords:
   - yazi
@@ -36,8 +35,7 @@ pages:
           - "`o` - Open selected files"
           - "`O` - Open selected files interactively"
           - "`Enter` - Open selected files"
-          - "`Shift` + `Enter` - Open selected files interactively (some
-            terminals don't support it yet)"
+          - "`Shift` + `Enter` - Open selected files interactively (some terminals don't support it yet)"
           - "`Tab` - Show the file information"
           - "`y` - Yank selected files (copy)"
           - "`x` - Yank selected files (cut)"

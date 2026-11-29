@@ -1,8 +1,6 @@
 ---
 title: Git
-description:
-  Git is a free and open source distributed version control system designed to
-  handle everything from small to very large projects with speed and efficiency.
+description: Git is a free and open source distributed version control system designed to handle everything from small to very large projects with speed and efficiency.
 author: Rico Berger
 keywords:
   - git
@@ -25,8 +23,7 @@ pages:
         items:
           - "`git init` - Create a new repository"
           - "`git clone <repository>` - Clone an existing repository"
-          - "`git remote add <remote> <url>` - Add a new remote (usually the
-            default value for `<remote>` is `origin`)"
+          - "`git remote add <remote> <url>` - Add a new remote (usually the default value for `<remote>` is `origin`)"
       - title: Branches
         items:
           - "`git checkout -b <branch>` - Create and switch to a new branch"
@@ -40,24 +37,17 @@ pages:
         items:
           - "`git add <file>` - Stage file for commit"
           - "`git add <file> -p` - Interactively stage hunks for commit"
-          - "`git rm <file>` - Remove file from working directory and stage for
-            commit"
-          - "`git rm --cached <file>` - Unstage file but keep it in working
-            directory"
-          - "`git mv <old-file> <new-file>` - Move or rename a file and stage
-            for commit"
-          - "`git restore <file>` - Discard changes in working directory and
-            restore file to last committed state"
-          - "`git restore --staged <file>` - Unstage file but keep changes in
-            working directory"
+          - "`git rm <file>` - Remove file from working directory and stage for commit"
+          - "`git rm --cached <file>` - Unstage file but keep it in working directory"
+          - "`git mv <old-file> <new-file>` - Move or rename a file and stage for commit"
+          - "`git restore <file>` - Discard changes in working directory and restore file to last committed state"
+          - "`git restore --staged <file>` - Unstage file but keep changes in working directory"
           - "`git commit -m <message>` - Commit staged changes with a message"
-          - "`git commit --amend --no-edit` - Amend the last commit with staged
-            changes but keep the existing commit message"
+          - "`git commit --amend --no-edit` - Amend the last commit with staged changes but keep the existing commit message"
       - title: Synchronize
         items:
           - "`git push` - Push local changes to the origin"
-          - "`git push -u <remote> <branch>` - Push local changes to the origin
-            that were never pushed before"
+          - "`git push -u <remote> <branch>` - Push local changes to the origin that were never pushed before"
           - "`git fetch` - Fetch changes from the origin without merging"
           - "`git pull` - Fetch and merge changes from the origin"
           - "`git pull --rebase` - Fetch and rebase changes from the origin"
@@ -73,22 +63,17 @@ pages:
       - title: Stashing
         items:
           - "`git stash -u` - Stash changes, including untracked files"
-          - "`git stash -p` - Stash changes partially by interactively selecting
-            hunks"
+          - "`git stash -p` - Stash changes partially by interactively selecting hunks"
           - "`git stash list` - List all stashes"
           - '`git stash apply "stash@{n}"` - Apply the stash at index `n`'
-          - '`git stash pop "stash@{n}"` - Apply the stash at index `n` and
-            remove it from the stash list'
-          - '`git stash show "stash@{n}"` - Show the diff summary of the stash
-            at index `n`'
+          - '`git stash pop "stash@{n}"` - Apply the stash at index `n` and remove it from the stash list'
+          - '`git stash show "stash@{n}"` - Show the diff summary of the stash at index `n`'
           - '`git stash drop "stash@{n}"` - Drop the stash at index `n`'
       - title: Revert
         items:
           - "`git revert <commit>` - Revert a commit by creating a new commit"
-          - "`git reset <commit>` - Move HEAD to `<commit>` and discard all
-            changes after it"
-          - "`git reset --soft <commit>` - Move HEAD to `<commit>` but keep
-            changes staged"
+          - "`git reset <commit>` - Move HEAD to `<commit>` and discard all changes after it"
+          - "`git reset --soft <commit>` - Move HEAD to `<commit>` but keep changes staged"
           - "`git reset --hard` - Delete all staged and unstaged changes"
       - title: Tags
         items:
@@ -100,10 +85,8 @@ pages:
         items:
           - "`git rebase <branch>` - Rebase current branch onto `<branch>`"
           - "`git merge <branch>` - Merge `<branch>` into current branch"
-          - "`git merge --squash <branch>` - Merge `<branch>` into current
-            branch but combine all commits into a single commit"
-          - "`git cherry-pick <commit>` - Apply the changes introduced by
-            `<commit>` onto the current branch"
+          - "`git merge --squash <branch>` - Merge `<branch>` into current branch but combine all commits into a single commit"
+          - "`git cherry-pick <commit>` - Apply the changes introduced by `<commit>` onto the current branch"
       - title: git-status
         items:
           - |
@@ -116,8 +99,7 @@ pages:
           - "`Alt` + `s` - Toggle between add and reset views"
           - "`Alt` + `p` - Stage selection interactively"
           - "`Alt` + `c` - Commit staged changes (`git commit`)"
-          - "`Alt` + `a` - Amend staged changes to the last commit (`git commit
-            --amend`)"
+          - "`Alt` + `a` - Amend staged changes to the last commit (`git commit --amend`)"
           - "`Alt` + `o` - Open selection in `$EDITOR`"
           - "`Alt` + `d` - Show diff in the preview"
           - "`Alt` + `b` - Show blame in the preview"
@@ -144,8 +126,7 @@ pages:
           - "`fix` - Bug fix"
           - "`docs` - Documentation only"
           - "`style` - Code style (formatting, no logic change)"
-          - "`refactor` - Code change that neither fixes a bug nor adds a
-            feature"
+          - "`refactor` - Code change that neither fixes a bug nor adds a feature"
           - "`perf` - Performance improvement"
           - "`test` - Adding or correcting tests"
           - "`build` - Build system or external dependencies"
@@ -153,6 +134,4 @@ pages:
           - "`chore` - Maintenance tasks"
           - "`revert` - Reverts a previous commit"
         tip:
-          description:
-            "**Tip:** Add a `!` after the `<type>`/`<scope>` to indicate a
-            breaking change."
+          description: "**Tip:** Add a `!` after the `<type>`/`<scope>` to indicate a breaking change."

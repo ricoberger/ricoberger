@@ -10,12 +10,9 @@ pages:
     sections:
       - title: Session
         items:
-          - "`tmux new -s <sessionname>` - Create a new tmux session named
-            `<sessionname>`"
-          - "`tmux attach -t <sessionname>` - Attach to an existing tmux session
-            named `<sessionname>`"
-          - "`tmux kill-session -t <sessionname>` - Kill the tmux session named
-            `<sessionname>`"
+          - "`tmux new -s <sessionname>` - Create a new tmux session named `<sessionname>`"
+          - "`tmux attach -t <sessionname>` - Attach to an existing tmux session named `<sessionname>`"
+          - "`tmux kill-session -t <sessionname>` - Kill the tmux session named `<sessionname>`"
           - "`tmux ls` - List all existing tmux sessions"
           - "`Ctrl` + `a` + `$` - Rename session"
           - "`Ctrl` + `a` + `d` - Detache session"
@@ -43,14 +40,10 @@ pages:
           - "`Ctrl` + `a` + `Right` - Move to pane to right"
           - "`Ctrl` + `a` + `z` - Zoom pane"
           - "`Ctrl` + `a` + `x` - Kill pane"
-          - "`Ctrl` + `a` + `:resize-pane -U NUM` - Resize pane up by `NUM`
-            cells"
-          - "`Ctrl` + `a` + `:resize-pane -D NUM` - Resize pane down by `NUM`
-            cells"
-          - "`Ctrl` + `a` + `:resize-pane -L NUM` - Resize pane left by `NUM`
-            cells"
-          - "`Ctrl` + `a` + `:resize-pane -R NUM` - Resize pane right by `NUM`
-            cells"
+          - "`Ctrl` + `a` + `:resize-pane -U NUM` - Resize pane up by `NUM` cells"
+          - "`Ctrl` + `a` + `:resize-pane -D NUM` - Resize pane down by `NUM` cells"
+          - "`Ctrl` + `a` + `:resize-pane -L NUM` - Resize pane left by `NUM` cells"
+          - "`Ctrl` + `a` + `:resize-pane -R NUM` - Resize pane right by `NUM` cells"
       - title: Copy Mode
         items:
           - "`Ctrl` + `a` + `[` - Enter copy mode"

@@ -1,10 +1,6 @@
 ---
 title: fzf
-description:
-  fzf is a general-purpose command-line fuzzy finder. It is an interactive
-  filter for any kind of list - files, command history, processes, hostnames,
-  git commits and more - that integrates with the shell and can be composed with
-  other tools.
+description: fzf is a general-purpose command-line fuzzy finder. It is an interactive filter for any kind of list - files, command history, processes, hostnames, git commits and more - that integrates with the shell and can be composed with other tools.
 author: Rico Berger
 keywords:
   - fzf
@@ -26,27 +22,27 @@ pages:
       - title: Finder Keybindings
         items:
           - "`Enter` - Accept the current item and exit"
-          - "`Ctrl` + `c` or `Ctrl` + `g` or `Esc` - Abort"
-          - "`↑` or `Ctrl` + `k` or `Ctrl` + `p` - Move the cursor up"
-          - "`↓` or `Ctrl` + `j` or `Ctrl` + `n` - Move the cursor down"
-          - "`Tab` - Toggle the selection and move down (multi-select mode)"
-          - "`Shift` + `Tab` - Toggle the selection and move up (multi-select
-            mode)"
+          - "`Ctrl` + `c` or `Ctrl` + `g` or `Ctrl` + `q` or `Esc` - Abort"
+          - "`↑` or `Ctrl` + `k` / `↓` or `Ctrl` + `j` - Move the cursor up / down"
+          - "`Alt` + `↑` / `Alt` + `↓` - Move to the match above / below the cursor"
+          - "`Tab` / `Shift` + `Tab` - Toggle the selection and move down / up (multi-select mode)"
           - "`PgUp` / `PgDn` - Scroll the list a page up / down"
+          - "`Ctrl` + `u` / `Ctrl` + `d` - Scroll the list half a page up / down"
+          - "`Ctrl` + `p` - Toggle the preview"
           - "`Shift` + `↑` / `Shift` + `↓` - Scroll the preview up / down"
+          - "`Ctrl` + `b` / `Ctrl` + `f` - Scroll the preview half a page up / down"
+          - "`Home` / `End` - Scroll the preview to the top / bottom"
+          - "`Cmd` + `Shift` + `Click` - Open a link in the preview"
+          - "`Ctrl` + `/` or `Alt` + `/` - Toggle word wrap"
           - "`Ctrl` + `l` - Redraw the screen"
       - title: Query Editing
         items:
-          - "`Ctrl` + `a` / `Ctrl` + `e` - Move to the beginning / end of the
-            query"
-          - "`Ctrl` + `b` / `Ctrl` + `f` - Move one character backward / forward"
-          - "`Alt` + `b` / `Alt` + `f` - Move one word backward / forward"
-          - "`Ctrl` + `h` or `Backspace` - Delete the character before the
-            cursor"
+          - "`Ctrl` + `a` / `Ctrl` + `e` - Move to the beginning / end of the query"
+          - "`←` / `→` - Move one character backward / forward"
+          - "`Shift` + `←` or `Alt` + `←` / `Shift` + `→` or `Alt` + `→` - Move one word backward / forward"
+          - "`Ctrl` + `h` or `Backspace` - Delete the character before the cursor"
           - "`Del` - Delete the character under the cursor"
           - "`Ctrl` + `w` - Delete the word before the cursor"
-          - "`Alt` + `d` - Delete the word after the cursor"
-          - "`Ctrl` + `u` - Delete the whole query before the cursor"
           - "`Ctrl` + `y` - Paste (yank) the deleted text"
       - title: Search Syntax
         items:
@@ -72,10 +68,8 @@ pages:
             ```
             eval "$(fzf --zsh)"
             ```
-          - "`Ctrl` + `t` - Paste the selected files and directories onto the
-            command line"
-          - "`Ctrl` + `r` - Search through the command history and paste the
-            selected command"
+          - "`Ctrl` + `t` - Paste the selected files and directories onto the command line"
+          - "`Ctrl` + `r` - Search through the command history and paste the selected command"
           - "`Alt` + `c` - `cd` into the selected directory"
       - title: Fuzzy Completion
         items:
@@ -86,19 +80,16 @@ pages:
           - "`cd **`+`Tab` - Complete directories only"
           - "`kill -9 `+`Tab` - Complete process IDs"
           - "`ssh **`+`Tab` - Complete host names"
-          - "`export **`+`Tab` or `unset **`+`Tab` - Complete environment
-            variables"
+          - "`export **`+`Tab` or `unset **`+`Tab` - Complete environment variables"
           - "`unalias **`+`Tab` - Complete aliases"
       - title: Environment Variables
         items:
           - "`FZF_DEFAULT_COMMAND` - Default command used to feed the input list"
           - "`FZF_DEFAULT_OPTS` - Default options passed to every fzf invocation"
           - "`FZF_DEFAULT_OPTS_FILE` - File that contains the default options"
-          - "`FZF_CTRL_T_COMMAND` / `FZF_CTRL_T_OPTS` - Command / options for
-            `Ctrl` + `t`"
+          - "`FZF_CTRL_T_COMMAND` / `FZF_CTRL_T_OPTS` - Command / options for `Ctrl` + `t`"
           - "`FZF_CTRL_R_OPTS` - Options for `Ctrl` + `r`"
-          - "`FZF_ALT_C_COMMAND` / `FZF_ALT_C_OPTS` - Command / options for
-            `Alt` + `c`"
+          - "`FZF_ALT_C_COMMAND` / `FZF_ALT_C_OPTS` - Command / options for `Alt` + `c`"
       - title: Configuration
         items:
           - |
@@ -115,7 +106,11 @@ pages:
               --exclude node_modules --exclude dist \
               --exclude .DS_Store'
 
-            export FZF_DEFAULT_OPTS='--bind ctrl-p:toggle-preview \
+            export FZF_DEFAULT_OPTS='--bind ctrl-n:ignore \
+              --bind alt-b:ignore \
+              --bind alt-f:ignore \
+              --bind alt-d:ignore \
+              --bind ctrl-p:toggle-preview \
               --bind ctrl-d:half-page-down \
               --bind ctrl-u:half-page-up \
               --bind ctrl-f:preview-half-page-down \
@@ -131,8 +126,9 @@ pages:
         items:
           - |
             A collection of custom fzf-based scripts to interactively browse and
-            act on files, Kubernetes resources, Jira work items, Vault secrets
-            and GitHub pull requests, issues and notifications.
+            act on files, Kubernetes resources, Jira work items, Vault secrets,
+            Alertmanager alerts, GitHub pull requests, issues and notifications
+            and the pi agents working on them.
 
             - [dotfiles](https://github.com/ricoberger/dotfiles/tree/main/.local/bin)
 
@@ -159,8 +155,7 @@ pages:
           - "`Alt` + `y` - Copy absolute paths of the selection to the clipboard"
           - "`Alt` + `c` - Mark selection to be copied"
           - "`Alt` + `m` - Mark selection to be moved"
-          - "`Alt` + `p` - Paste copied / moved selection into the current
-            directory"
+          - "`Alt` + `p` - Paste copied / moved selection into the current directory"
           - "`Alt` + `n`-  Create new file / directory"
           - "`Alt` + `r` - Rename item under the cursor"
           - "`Alt` + `d` - Delete selection"
@@ -192,8 +187,7 @@ pages:
           - "`Alt` + `l` - Show container logs"
           - "`Alt` + `y` - Open manifest"
           - "`Alt` + `e` - Edit manifest"
-          - "`Alt` + `d` - Delete marked resources; the confirmation offers a
-            force option (`--grace-period=0 --force`)"
+          - "`Alt` + `d` - Delete marked resources; the confirmation offers a force option (`--grace-period=0 --force`)"
           - "`Alt` + `w` - Enable / disable watch mode (refresh every 5 seconds)"
       - title: fzfjira - Jira
         items:
@@ -208,11 +202,11 @@ pages:
           - "`Alt` + `p` - Set / change the work item's parent epic"
           - "`Alt` + `f` - Flag / unflag the work item"
           - "`Alt` + `n` - Create new work item"
-          - "`Alt` + `l` - Manage links; `Enter` open linked work item; `Alt` +
-            `d` delete link; `Alt` + `n` create new link"
+          - "`Alt` + `l` - Manage links; `Enter` open linked work item; `Alt` + `d` delete link; `Alt` + `n` create new link"
           - "`Alt` + `s` - Show work item's sub-tasks in a nested picker"
           - "`Alt` + `o` - Open work item in the web browser"
           - "`Alt` + `y` - Copy work item url to the clipboard"
+          - "`Alt` + `Enter` - Hand work item to `fzftasks`"
       - title: fzfvault - Vault
         items:
           - |
@@ -226,6 +220,21 @@ pages:
           - "`Alt` + `y` - Yank one field's value to the clipboard"
           - "`Alt` + `o` - Open secret / folder in the Vault web UI"
           - "`Esc` - Go up one level (at the root, back to the mount picker)"
+      - title: fzfalertmanager - Alertmanager
+        items:
+          - |
+            `fzfalertmanager` - Pick a configured filter or alertmanager, then
+            browse its alerts with a Markdown preview; the list refreshes every
+            3 minutes.
+          - "`Enter` - Open the alert markdown in nvim (read-only)"
+          - "`Alt` + `o` - Open the alert source (generatorURL) in the web browser"
+          - '`Alt` + `s` - Open the "create silence" page in the web browser'
+          - "`Alt` + `r` - Open the runbook in the web browser"
+          - "`Alt` + `d` - Open the Grafana dashboard in the web browser (Grafana only)"
+          - "`Alt` + `p` - Open the Grafana panel in the web browser (Grafana only)"
+          - "`Alt` + `y` - Copy the alert source url (or the fingerprint) to the clipboard"
+          - "`Alt` + `Enter` - Hand alert to `fzftasks`"
+          - "`Esc` - Back to the filters / alertmanagers list"
       - title: fzfgh - Notifications
         items:
           - |
@@ -235,39 +244,28 @@ pages:
           - "`Alt` + `e` - Mark selected notifications as read"
           - "`Alt` + `o` - Open notification in the web browser"
           - "`Alt` + `y` - Copy notification url to the clipboard"
+          - "`Alt` + `Enter` - Hand the pull request of a notification to `fzftasks`"
       - title: fzfgh - Pull Requests
         items:
           - |
             `fzfgh prs` - Pick a filter, then browse the matching pull requests.
-          - "`Enter` - Open preview (details, description, checks, comments) in
-            nvim"
+          - "`Enter` - Open preview (details, description, checks, comments) in nvim"
           - "`Alt` + `o` - Open pull request in the web browser"
           - "`Alt` + `y` - Copy pull request url to the clipboard"
-          - "`Alt` + `m` - Merge pull request (merge / squash / rebase,
-            with/without admin; edit the commit subject & body in nvim)"
+          - "`Alt` + `m` - Merge pull request (merge / squash / rebase, with/without admin; edit the commit subject & body in nvim)"
           - "`Alt` + `l` - Add / remove label"
           - "`Alt` + `a` - Assign pull request to me"
           - "`Alt` + `e` - Edit pull request title and body"
           - "`Alt` + `c` - Add a comment"
-          - "`Alt` + `x` - Close pull request (close / and delete branch / with
-            comment / with comment and delete branch)"
-          - "`Alt` + `k` - Show checks; `Enter` view job summary and logs; `Alt`
-            + `r` rerun failed job; `Alt` + `o` open check in the web browser"
+          - "`Alt` + `x` - Close pull request (close / and delete branch / with comment / with comment and delete branch)"
+          - "`Alt` + `k` - Show checks; `Enter` view job summary and logs; `Alt` + `r` rerun failed job; `Alt` + `o` open check in the web browser"
           - "`Alt` + `w` - Toggle draft / ready for review"
-          - "`Alt` + `v` - Review pull request (approve / comment / request
-            changes)"
+          - "`Alt` + `v` - Review pull request (approve / comment / request changes)"
           - "`Alt` + `q` - Request a review (suggested + assignable reviewers)"
-          - "`Alt` + `d` - Browse pull request diff hunk-by-hunk in fzf (shows
-            the hunk and its review threads with resolved state); `Alt` + `o`
-            open in the web browser; `Alt` + `y` yank path to file; `Alt` + `r`
-            reply to thread; `Alt` + `x` resolve / unresolve thread; `Alt` + `c`
-            new thread on a line or range (nvim opens pre-filled with a
-            `suggestion` block)"
-          - "`Alt` + `s` - Show commits; `Enter` view commit details and diff;
-            `Alt` + `o` open commit in the web browser; `Alt` + `y` copy commit
-            sha to the clipboard"
-          - "`Alt` + `g` - Check out pull request and open nvim with `:GitDiff`
-            command (current repo only, requires a clean worktree)"
+          - "`Alt` + `d` - Browse pull request diff hunk-by-hunk in fzf (shows the hunk and its review threads with resolved state); `Alt` + `o` open in the web browser; `Alt` + `y` yank path to file; `Alt` + `r` reply to thread; `Alt` + `x` resolve / unresolve thread; `Alt` + `c` new thread on a line or range (nvim opens pre-filled with a `suggestion` block)"
+          - "`Alt` + `s` - Show commits; `Enter` view commit details and diff; `Alt` + `o` open commit in the web browser; `Alt` + `y` copy commit sha to the clipboard"
+          - "`Alt` + `g` - Check out pull request into a git worktree at `~/.worktrees/<org>/<repo>/<branch>` and open it in a new Ghostty tab running nvim with the `:GitDiff` command (an existing worktree is reused and refreshed to the PR's current head)"
+          - "`Alt` + `Enter` - Hand pull request to fzftasks"
       - title: fzfgh - Issues
         items:
           - |
@@ -280,3 +278,16 @@ pages:
           - "`Alt` + `e` - Edit issue title / body"
           - "`Alt` + `c` - Add a comment"
           - "`Alt` + `x` - Close the issue (completed / not planned / duplicate)"
+      - title: fzftasks - Tasks
+        items:
+          - |
+            `fzftasks` - Track work items (pull requests, Jira work items, alerts
+            and ad-hoc tasks) and the pi agents working on them. Each item has
+            its own pi session and workspace; agents run in the background and
+            the item moves to waiting when they finish.
+          - "`Enter` - Start a todo item (pick a prompt), open all other items in Ghostty with an interactive pi session"
+          - "`Alt` + `v` - View the item in its source (fzfgh, fzfjira, ...)"
+          - "`Alt` + `d` - Mark item as done"
+          - "`Alt` + `w` - Move a done item back to waiting"
+          - "`Alt` + `x` - Delete a done item, its session and workspace"
+          - "`Alt` + `n` - New ad-hoc item"
