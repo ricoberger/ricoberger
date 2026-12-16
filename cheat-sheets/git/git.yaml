@@ -77,8 +77,11 @@ pages:
           - "`git reset --hard` - Delete all staged and unstaged changes"
       - title: Tags
         items:
-          - "`git tag <tag>` - Add tag to current commit"
+          - "`git tag` - List all tags"
+          - "`git tag <tag>` - Add lightweight tag to current commit"
+          - '`git tag -a <tag> -m "<message>"` - Add annotated tag to current commit (preferred for releases)'
           - "`git push origin <tag>` - Push tag to remote repository"
+          - "`git push origin <branch> --follow-tags` - Push branch and reachable annotated tags to remote repository"
           - "`git tag --delete <tag>` - Delete local tag"
           - "`git push --delete origin <tag>` - Delete remote tag"
       - title: Combine Branches
