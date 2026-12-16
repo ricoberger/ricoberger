@@ -6,9 +6,9 @@
     "build-cheat-sheets-assets": "node ./templates/utils/build-cheat-sheets-assets.js"
   },
   "dependencies": {
-    "@tailwindcss/cli": "^4.3.3",
-    "prettier": "^3.9.10",
-    "puppeteer": "^25.16.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "prettier": "^3.10.1",
+    "puppeteer": "^25.19.0",
     "tailwindcss": "^4.0.5"
   }
 }
