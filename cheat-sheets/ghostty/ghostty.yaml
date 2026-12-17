@@ -25,6 +25,7 @@ pages:
           - "`Command` + `n` - New window"
           - "`Command` + `q` - Quit window"
           - "`Command` + `w` - Close surface"
+          - "`Command` + `Shift` + `w` - Close window"
           - "`Command` + `Ctrl` + `f` - Toggle fullscreen"
       - title: Tabs
         items:
@@ -36,7 +37,7 @@ pages:
         items:
           - "`Command` + `d` - Split right"
           - "`Command` + `Shift` + `d` - Split bottom"
-          - "`Command` + `Shift` + `Enter` - Toogle zoom"
+          - "`Command` + `Shift` + `Enter` - Toggle zoom"
           - "`Command` + `Ctrl` + `Left` - Go to left split"
           - "`Command` + `Ctrl` + `Right` - Go to right split"
           - "`Command` + `Ctrl` + `Up` - Go to top split"
@@ -66,4 +67,4 @@ pages:
           - "`Command` + `f` - Open screen file in Neovim"
       - title: Quick Terminal
         items:
-          - "`Command` + `#` or `Command` + `'` - Toogle quick terminal"
+          - "`Command` + `#` or `Command` + `'` - Toggle quick terminal"
