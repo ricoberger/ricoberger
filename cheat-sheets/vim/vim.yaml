@@ -379,7 +379,10 @@ pages:
           - "`Alt` + `k` - Move line up"
       - title: Yank
         items:
-          - "`Space` + `y` - Yank file / directory / diagnostic / quickfix list"
+          - "`Space` + `y` - Yank file / directory / Git URL / diagnostic / quickfix list"
+      - title: Theme
+        items:
+          - "`Space` + `t` - Toggle between `catppuccin-nvim` and `catppuccin-mono` colorscheme"
       - title: Explorer
         items:
           - "`Space` + `ee` - Open explorer"
@@ -395,7 +398,7 @@ pages:
             - "`Alt` + `r` - Rename file / directory"
             - "`Alt` + `c` - Copy file / directory"
             - "`Alt` + `m` - Move file / directory"
-            - "`=` - Diff selected files"
+            - "`Alt` + `=` - Diff selected files"
             - "`Tab` - Select file / directory"
             - "`Esc` - Clear all selected files / directories"
             - "`Ctrl` + `q` - Show selected files / directories in quickfix list"
@@ -417,8 +420,8 @@ pages:
             - "`Ctrl` + `s` - Edit split"
             - "`Ctrl` + `v` - Edit vsplit"
             - "`Ctrl` + `t` - Edit tab"
+            - "`Alt` + `=` - Diff selected files / buffers"
             - "`Ctrl` + `x` - Delete buffer"
-            - "`Ctrl` + `r` - Reload list"
             - "`Ctrl` + `p` - Toggle preview"
             - "`Down` or `Ctrl` + `j` - Scroll down"
             - "`Up` or `Ctrl` + `k` - Scroll up"
@@ -447,13 +450,15 @@ pages:
           - "`Space` + `gss` - Stage hunk"
           - "`Space` + `gsr` - Reset hunk"
           - "`Space` + `gsS` - Stage all hunks in current buffer"
-          - "`Space` + `gsR` - Reset all hunk in current buffer"
+          - "`Space` + `gsR` - Reset all hunks in current buffer"
           - "`Space` + `gsu` - Undo last hunk"
           - "`Space` + `gsp` - Preview hunk"
           - "`Space` + `gsb` - Git blame line"
-          - "`Space` + `gsd` - Diff current file"
-          - "`Space` + `gsD` - Diff current branch"
+          - "`Space` + `gsd` - Diff current file against `HEAD`"
+          - "`Space` + `gsD` - Diff working tree (uncommitted changes)"
+          - "`Space` + `gsq` - Show all hunks in quickfix list"
           - "`Space` + `gst` - Toggle line highlighting, word diff and deleted lines"
+          - "`:GitDiff [<base> <head>]` - Diff current branch (or two branches)"
           - "`Space` + `gff` - Git files"
           - "`Space` + `gfd` - Git diff"
           - "`Space` + `gfb` - Git branches"
@@ -490,8 +495,8 @@ pages:
           - "`]D` - Go to last diagnostic"
           - "`an` - Incremental selection (outwards)"
           - "`in` - Incremental selection (inwards)"
-          - "`]n` - Select previous node"
-          - "`[n` - Select next node"
+          - "`]n` - Select next node"
+          - "`[n` - Select previous node"
           - "`Space` + `d` - Show diagnostics for file"
           - "`Space` + `D` - Show diagnostics for workspace"
       - title: Completions
@@ -507,12 +512,12 @@ pages:
           - "`Ctrl` + `Up` / `Ctrl` + `Down` - Next / previous inline completion"
       - title: Multicursor
         items:
-          - "`Q` - Toggle a cursor at the current position`"
-          - "`q=` - Toggle follow-mode (motions replay per cursor)"
-          - "`1q=` - Enable follow-mode"
-          - "`2q=` - Disable follow-mode"
+          - "`Q` - Toggle a cursor at the current position (in visual mode: place a cursor on each line)"
+          - "`zq{motion}` - Place a cursor at every target of `{motion}` (e.g. `zq*`; in visual mode: limited to selection)"
+          - "`q=` / `1q=` / `2q=` - Toggle / enable / disable follow-mode (motions replay per cursor)"
           - "`]C` / `[C` - Jump to the next / previous cursor"
           - "`gQ` - Restore the previous multicursors"
+          - "`g` + `Ctrl` + `a` - Insert an ascending counter at each cursor"
           - "`Ctrl` + `l` - Clear all cursors"
           - "`Ctrl` + `n` - Add cursor for next word"
           - "`Ctrl` + `a` - Add cursor for all words"
@@ -527,8 +532,20 @@ pages:
           - "`Space` + `nr` - Recent notes"
           - "`Space` + `ns` - Search in notes"
           - "`Space` + `nt` - Show open tasks"
-          - "`Space` + `nk` - Show keywors / tags"
+          - "`Space` + `nk` - Show keywords / tags"
           - "`Space` + `ne` - Open explorer"
+      - title: Agent Comments
+        items:
+          - "`Space` + `aa` - Add agent comment"
+          - "`Space` + `as` - Show agent comment"
+          - "`Space` + `ae` - Edit agent comment"
+          - "`Space` + `ar` - Reply to agent comment"
+          - "`Space` + `aR` - Resolve agent comment"
+          - "`Space` + `ad` - Delete agent comment"
+          - "`Space` + `am` - Reanchor agent comment"
+          - "`Space` + `al` - List agent comments"
+          - "`Space` + `ax` - Clear agent comments"
+          - "`Space` + `au` - Refresh agent comments"
       - title: Links
         items:
           - "The Vim Cheat Sheet is inspired by the [Vim Cheat Sheet](https://vim.rtorr.com/) from [rtorr](https://github.com/rtorr)."
