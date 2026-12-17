@@ -1,0 +1,143 @@
+---
+title: CmdBar
+description: A lightweight, native macOS Spotlight / Raycast / Alfred replacement built with Swift, SwiftUI, and AppKit
+author: Rico Berger
+keywords:
+  - cmdbar
+  - macos
+  - launcher
+  - spotlight
+pages:
+  - title: CmdBar
+    columns: 5
+    sections:
+      - title: General
+        items:
+          - |
+            CmdBar is a lightweight, native macOS Spotlight / Raycast / Alfred replacement built with Swift, SwiftUI, and AppKit — with zero third-party dependencies.
+
+            ![CmdBar](./assets/cmdbar.png)
+
+            - [GitHub](https://github.com/ricoberger/CmdBar)
+            - [Documentation](https://github.com/ricoberger/CmdBar/blob/main/docs/README.md)
+            - [Releases](https://github.com/ricoberger/CmdBar/releases/latest)
+            - Download Cheat Sheet as [PDF](./assets/cmdbar-cheat-sheet.pdf) | [PNG](./assets/cmdbar-cheat-sheet.png)
+      - title: Navigation
+        items:
+          - "`Command` + `Space` - Toggle CmdBar"
+          - "`Up` / `Down` or `Ctrl` + `p` / `Ctrl` + `n` or `Ctrl` + `k` / `Ctrl` + `j` - Move selection up / down"
+          - "`Left` / `Right` or `Ctrl` + `h` / `Ctrl` + `l` - Move selection left / right"
+          - "`Enter` - Run primary action"
+          - "`Command` + `Enter` - Run secondary action"
+          - "`Tab` / `Shift` + `Tab` - Cycle dropdown options"
+          - "`Command` + `,` - Open Settings"
+          - "`Esc` - Go back one level or dismiss CmdBar"
+      - title: AI
+        items:
+          - "`Enter` - Send message (Chat), run / auto-paste result (Quick Actions), or open conversation (History)"
+          - "`Shift` + `Enter` - Insert newline (Chat)"
+          - "`Command` + `Enter` - Copy last reply (Chat) or copy result only (Quick Actions)"
+          - "`Tab` / `Shift` + `Tab` - Cycle models (Chat)"
+          - "`Command` + `Backspace` - Delete conversation (History)"
+      - title: Apps
+        items:
+          - "`Enter` - Launch application (or toggle item in uninstall checklist)"
+          - "`Command` + `Backspace` - Open uninstall checklist"
+          - "`Command` + `Enter` - Move selected items to Trash (in uninstall checklist)"
+      - title: Calculator & Converter
+        items:
+          - "`Enter` - Auto-paste result"
+          - "`Command` + `Enter` - Copy result only"
+        tip:
+          description: "**Tip:** Type expressions directly in root search:"
+          items:
+            - "Math: `2(3+4)`, `15% of 200`, `sqrt(144)`"
+            - "Units: `1m in cm`, `72f to c`, `70 kg to lb`, `100Mb to MB`"
+            - "Currencies: `100 usd to eur`, `$50 in gbp`, `€20 -> jpy`"
+            - "Time & Dates: `time in tokyo`, `3pm nyc in berlin`, `days until christmas`"
+            - "Timestamps: `epoch`, `1700000000`, `now to ms`"
+      - title: Calendar
+        items:
+          - "`Enter` - Open event in Apple Calendar"
+          - "`Command` + `Enter` - Join meeting link, or create event (in form)"
+          - "`Tab` / `Shift` + `Tab` - Cycle date ranges"
+          - "`Command` + `n` - Create new event"
+      - title: Clipboard
+        items:
+          - "`Enter` - Auto-paste entry"
+          - "`Command` + `Enter` - Copy entry only"
+          - "`Command` + `Backspace` - Delete entry"
+      - title: Dictation
+        items:
+          - "`Enter` - Stop and auto-paste transcript"
+          - "`Command` + `Enter` - Stop and copy transcript only"
+          - "`Tab` / `Shift` + `Tab` - Cycle Quick Switch languages"
+          - "`Command` + `r` - Restart recording"
+      - title: Emoji
+        items:
+          - "`Left` / `Right` / `Up` / `Down` or `Ctrl` + `h` / `Ctrl` + `l` / `Ctrl` + `k` / `Ctrl` + `j` - Navigate emoji grid"
+          - "`Enter` - Auto-paste emoji"
+          - "`Command` + `Enter` - Copy emoji only"
+      - title: Files
+        items:
+          - "`Enter` - Open file or folder"
+          - "`Command` + `Enter` - Reveal in Finder"
+      - title: Generator
+        items:
+          - "`Enter` - Auto-paste generated value"
+          - "`Command` + `Enter` - Copy generated value only"
+          - "`Command` + `r` - Regenerate value"
+      - title: Menu Bar
+        items:
+          - "`Enter` - Trigger selected menu item"
+          - "`Command` + `r` - Refresh menu bar items"
+      - title: Notes
+        items:
+          - "`Enter` - Open note in Apple Notes"
+          - "`Tab` / `Shift` + `Tab` - Cycle folders"
+          - "`Command` + `n` - Create new note"
+          - "`Command` + `Enter` - Create note (in form)"
+      - title: Quicklinks
+        items:
+          - "`Enter` - Open URL, deep link, or local path"
+          - "`Command` + `Enter` - Copy URL or reveal local path in Finder"
+      - title: Reminders
+        items:
+          - "`Enter` - Open in Apple Reminders"
+          - "`Command` + `Enter` - Toggle completed status, or create reminder (in form)"
+          - "`Command` + `Backspace` - Delete reminder"
+          - "`Tab` / `Shift` + `Tab` - Cycle filters"
+          - "`Command` + `n` - Create new reminder"
+      - title: Safari
+        items:
+          - "`Enter` - Focus selected tab (Tabs) or open URL (Bookmarks / Reading List)"
+      - title: Scripts
+        items:
+          - "`Enter` - Open script or run primary action"
+          - "`Command` + `Enter` - Run secondary action (or copy only), or submit form"
+          - "`Tab` / `Shift` + `Tab` - Cycle filters"
+          - "`Command` + `r` - Refresh script"
+          - "`Command` + `n` - Open script form"
+      - title: Stocks
+        items:
+          - "`Enter` - View details / open in Yahoo Finance"
+          - "`Command` + `Enter` - Open in Apple Stocks"
+          - "`Tab` / `Shift` + `Tab` - Cycle chart ranges"
+          - "`Command` + `r` - Refresh quotes or chart"
+      - title: System
+        items:
+          - "`Enter` - Run system command, switch audio device, or set volume"
+      - title: Timer
+        items:
+          - "`Enter` - Start timer, or pause / resume active timer"
+          - "`Command` + `Backspace` - Cancel active timer"
+      - title: Translator
+        items:
+          - "`Enter` - Auto-paste translation"
+          - "`Command` + `Enter` - Copy translation only"
+          - "`Shift` + `Enter` - Insert newline"
+          - "`Tab` / `Shift` + `Tab` - Cycle Quick Switch target languages"
+          - "`Command` + `s` - Swap source and target languages"
+      - title: Windows
+        items:
+          - "`Enter` - Apply window layout or focus selected window"
