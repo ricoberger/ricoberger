@@ -5,26 +5,76 @@ author: Rico Berger
 keywords:
   - gh
   - gh-cli
-  - gh-dash
   - github
 pages:
   - title: gh
     columns: 3
     sections:
+      - title: Repositories
+        items:
+          - "`gh repo clone <owner>/<repo>` - Clone a repository locally"
+          - "`gh repo view --web` - Open the current repository in the browser"
+          - "`gh repo create [<name>]` - Create a new repository on GitHub"
+          - "`gh repo fork [<owner>/<repo>] --clone` - Fork a repository and clone it locally"
+          - "`gh repo sync` - Sync a fork or local branch with its upstream repository"
+          - "`gh repo set-default` - Configure the default repository for the current directory"
       - title: Pull Requests
         items:
+          - '`gh pr list [--author @me | --search "<query>"]` - List pull requests in the repository'
           - "`gh pr create` - Create a pull request on GitHub"
+          - "`gh pr view [<number> | <url> | <branch>] --web` - Open a pull request in the browser"
+          - "`gh pr diff [<number> | <url> | <branch>]` - View changes in a pull request"
+          - "`gh pr checks [<number> | <url> | <branch>] --watch` - Watch CI status checks until they finish"
+          - "`gh pr review [<number> | <url> | <branch>] --approve` - Approve a pull request (also `--comment`, `--request-changes`)"
           - "`gh pr checkout [<number> | <url> | <branch>] --force` - Check out a pull request and reset the existing local branch to the latest state of the pull request"
           - "`gh pr merge [<number> | <url> | <branch>] --squash --delete-branch --admin` - Merge a pull request, squash the commits into one commit, delete the local and remote branch after merge, use administrator privileges"
           - '`gh pr edit [<number> | <url> | <branch>] --add-label "$(gh label list --json name --jq ".[].name" | fzf)"` - Add label via fzf (list all labels from repository)'
           - '`gh pr edit [<number> | <url> | <branch>] --remove-label "$(gh pr view [<number> | <url> | <branch>] --json labels --jq ".labels.[].name" | fzf)"` - Remove label via fzf (list all labels from pull request)'
-      - title: GitHub Actions
+      - title: Issues
+        items:
+          - "`gh issue list [--assignee @me | --label <label>]` - List issues in the repository"
+          - "`gh issue create` - Create a new issue"
+          - "`gh issue view [<number> | <url>] [--comments | --web]` - View an issue and its comments or open it in the browser"
+          - "`gh issue close [<number> | <url>]` - Close an issue"
+          - "`gh issue develop [<number> | <url>] --checkout` - Create and check out a branch linked to an issue"
+      - title: Actions
         items:
           - "`gh run list --branch [<branch>]` - List recent workflow runs for branch"
           - "`gh run view [<run-id>]` - View a summary of a workflow run"
           - "`gh run view [<run-id>] --log` - View full log for a run"
+          - "`gh run watch [<run-id>]` - Watch a workflow run until it completes"
+          - "`gh run rerun [<run-id>] --failed` - Re-run only the failed jobs of a workflow run"
+          - "`gh workflow list` - List workflows in the repository"
+          - "`gh workflow run <workflow> [--ref <branch>]` - Trigger a `workflow_dispatch` workflow"
           - "`gh cache list` - List GitHub Actions caches"
           - "`gh cache delete [<cache-id>| <cache-key>]` or `gh cache delete --all` - Delete a specific / all GitHub Actions caches"
+      - title: Releases
+        items:
+          - "`gh release list [--exclude-pre-releases]` - List releases in the repository"
+          - "`gh release view [<tag>]` - View details and release notes (defaults to latest)"
+          - "`gh release create <tag> --generate-notes` - Create a release with auto-generated release notes"
+          - "`gh release download [<tag>]` - Download assets from a release"
+      - title: Search
+        items:
+          - '`gh search repos "<query>" [--owner <owner>]` - Search repositories across GitHub'
+          - '`gh search issues "<query>" [--repo <owner>/<repo> --state open]` - Search issues'
+          - '`gh search prs "<query>" [--review-requested @me --state open]` - Search pull requests'
+          - '`gh search code "<query>" [--repo <owner>/<repo>]` - Search code across repositories'
+        tip:
+          description: "**Tip:** GitHub search syntax (works in `gh search`, `--search`, and on GitHub):"
+          items:
+            - "`>`, `>=`, `<`, `<=`, `a..b`, `a..*`, `*..b` - Compare numbers or `YYYY-MM-DD` dates (e.g. `stars:>100`, `created:>=2026-01-01`, `updated:2026-01-01..2026-03-31`)"
+            - '`-qualifier`, `NOT`, `AND` / `OR`, `(...)`, `"..."` - Exclude qualifiers (`-label:wip`) or keywords (`hello NOT world`), group boolean filters, and quote phrases (`label:"bug fix"`); comma acts as OR for labels (`label:bug,wip`)'
+            - "`author:`, `assignee:`, `mentions:`, `involves:`, `reviewed-by:`, `review-requested:` - Filter by user (supports `@me` and `@copilot`)"
+            - "`is:open|closed|draft|merged|unmerged`, `review:none|required|approved|changes_requested`, `status:success|failure|pending` - Filter PRs and issues by state, review, or CI status"
+            - "`repo:`, `org:`, `user:`, `label:`, `no:assignee`, `linked:pr|issue`, `path:`, `extension:`, `sort:updated-desc` - Scope by repository, metadata, code path/extension, or sort order"
+      - title: API & JSON Output
+        items:
+          - "`gh api <endpoint>` - Make an authenticated GitHub REST API request (e.g. `repos/{owner}/{repo}`)"
+          - "`gh api <endpoint> --method POST -f key=value -F num=1` - Send string (`-f`) and typed (`-F`) request parameters"
+          - "`gh api <endpoint> --paginate --jq '<expr>'` - Fetch all pages and filter JSON output with `jq`"
+          - "`gh api graphql -f query='<query>'` - Execute a GraphQL API query"
+          - "`gh <command> --json <fields> --jq '<expr>'` - Output structured JSON from `gh` commands and filter with `jq`"
       - title: Extensions
         items:
           - "`gh extension list` - List installed extensions"
@@ -34,61 +84,4 @@ pages:
         items:
           - |
             - [Documentation](https://cli.github.com/manual/)
-            - [Useful Functions](https://github.com/ricoberger/dotfiles/tree/main/.bin)
             - Download Cheat Sheet as [PDF](./assets/gh-cheat-sheet.pdf) | [PNG](./assets/gh-cheat-sheet.png)
-  - title: gh-dash
-    columns: 3
-    sections:
-      - title: General
-        items:
-          - |
-            A GitHub (gh) CLI extension to display a dashboard with pull requests and issues by filters you care about.
-
-            ![gh-dash](./assets/gh-dash.png)
-
-            - [Website](https://dlvhdr.github.io/gh-dash/)
-            - [GitHub](https://github.com/dlvhdr/gh-dash)
-            - [My Configuration](https://github.com/ricoberger/dotfiles/blob/main/.config/gh-dash/config.yml)
-      - title: Movement
-        items:
-          - "`k` or `Up` - Move up"
-          - "`j` or `Down` - Move down"
-          - "`h` or `Left` - Previous section"
-          - "`l` or `Right` - Next section"
-          - "`g` - First item"
-          - "`G` - Last item"
-          - "`Ctrl` + `d` - Preview page down"
-          - "`Ctrl` + `u` - Preview page up"
-          - "`[` - Previous sidebar tab"
-          - "`]` - Next sidebar tab"
-          - "`s` - Switch view"
-      - title: Refresh, Open, Copy
-        items:
-          - "`r` - Refresh"
-          - "`R` - Refresh all"
-          - "`p` - Open in Preview"
-          - "`o` - Open in GitHub"
-          - "`O` - Open in Neovim"
-          - "`y` - Copy number"
-          - "`Y` - Copy url"
-          - "`/` - Search"
-      - title: Actions
-        items:
-          - "`v` - Approve"
-          - "`a` - Assign"
-          - "`A` - Unassign"
-          - "`c` - Comment"
-          - "`d` - Diff"
-          - "`D` - Diff in Neovim"
-          - "`C` - Checkout"
-          - "`x` - Close"
-          - "`W` - Ready for review"
-          - "`w` - Watch checks"
-          - "`X` - Reopen"
-          - "`m` - Merge"
-          - "`u` - Update pr from base branch"
-      - title: Misc
-        items:
-          - "`t` - Toggle smart filtering"
-          - "`?` - Help"
-          - "`q` - Quit"
