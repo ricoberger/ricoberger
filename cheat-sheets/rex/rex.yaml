@@ -1,0 +1,79 @@
+---
+title: Rex
+description: Rex is a terminal multiplexer for sessions, tabs, splits, floating panes, custom Lua actions, and sidebars.
+author: Rico Berger
+keywords:
+  - rex
+  - terminal
+  - multiplexer
+pages:
+  - title: Rex
+    columns: 3
+    sections:
+      - title: General
+        items:
+          - |
+            Rex is a terminal multiplexer for managing sessions, tabs, splits,
+            floating panes, custom Lua actions, and sidebars.
+
+            - [Website](https://www.superlogical.com/rex)
+            - [Documentation](https://www.superlogical.com/rex/docs)
+            - [My Configuration](https://github.com/ricoberger/dotfiles/blob/main/.config/rex/init.lua)
+            - [Sidebar Script](https://github.com/ricoberger/dotfiles/blob/main/.local/bin/rex-sidebar)
+            - Download Cheat Sheet as [PDF](./assets/rex-cheat-sheet.pdf) | [PNG](./assets/rex-cheat-sheet.png)
+      - title: Windows & Tabs
+        items:
+          - "`Command` + `w` - Close pane / tab / window"
+          - "`Command` + `t` - New tab"
+          - "`Command` + `Alt` + `Right` - Next tab"
+          - "`Command` + `Alt` + `Left` - Previous tab"
+      - title: Sessions
+        items:
+          - "`Command` + `s` `n` - New session"
+          - "`Command` + `s` `r` - Rename session"
+          - "`Command` + `s` `s` - Switch session"
+          - "`Command` + `s` `c` - Close session"
+          - "`Command` + `s` `f` - Refresh session"
+          - "`Command` + `s` `p` - Open session / layout preset (`main`, `ipad`, `dev`, `dev-layout`)"
+      - title: Splits & Panes
+        items:
+          - "`Command` + `d` `Left` / `Right` / `Up` / `Down` - Split pane left / right / up / down"
+          - "`Command` + `d` `Enter` - Toggle pane zoom"
+          - "`Command` + `d` `f` - New floating pane"
+          - "`Command` + `d` `m` - Minimize floating pane"
+          - "`Command` + `Ctrl` + `Left` / `Right` / `Up` / `Down` - Focus left / right / top / bottom pane"
+          - "`Command` + `Shift` + `Left` / `Right` / `Up` / `Down` - Resize pane left / right / up / down"
+      - title: Font Size
+        items:
+          - "`Command` + `+` or `Command` + `=` - Increase font size"
+          - "`Command` + `-` - Decrease font size"
+          - "`Command` + `0` - Reset font size"
+      - title: Actions & Sidebars
+        items:
+          - "`Command` + `p` - Toggle command palette"
+          - "`Command` + `b` - Minimize floating panes and open Go to Anything"
+          - "`Command` + `a` - Toggle activity sidebar"
+          - "`Command` + `g` - Toggle Git sidebar (status, commits, PR)"
+          - "`Command` + `i` - Toggle Inbox sidebar (alerts, Slack, PRs, issues, Jira, agents)"
+          - "`Command` + `f` - Open scrollback in Neovim (floating layer)"
+          - "`Command` + `,` - Open settings"
+      - title: Git Sidebar
+        items:
+          - "`git-status`: `Enter` stage / unstage; `Alt` + `o` open in nvim; `Alt` + `d` show diff; `Alt` + `b` show blame; `Alt` + `g` open `git-status`"
+          - "`git-commits`: `Enter` show commit in floating layer"
+          - "`pr`: `Enter` open PR / checks / check logs; `Alt` + `r` rerun failed jobs; `Alt` + `o` open in browser"
+      - title: Inbox Sidebar
+        items:
+          - "`Enter` - Open item in floating layer (or jump to agent pane)"
+          - "`Alt` + `o` - Open item in browser / Slack app"
+          - "`Alt` + `0` - Show all sources"
+          - "`Alt` + `1` .. `Alt` + `6` - Filter source (`1` alerts, `2` Slack, `3` PRs, `4` issues, `5` Jira, `6` agents)"
+          - "`Ctrl` + `r` - Refresh all sources"
+      - title: CLI
+        items:
+          - "`rex new` / `rex ls` / `rex kill` - Create, list, or kill sessions"
+          - "`rex run <cmd>` / `rex split` - Run a command in a new block or split focused block"
+          - "`rex send` / `rex send-key` / `rex capture` - Send input / keys or capture terminal scrollback"
+          - "`rex do <action>` - Perform a Rex action or run a Lua script"
+          - "`rex keymap` - Show active keybindings"
+          - "`rex whoami` / `rex hosts` - Show identity / server or manage hosts"
