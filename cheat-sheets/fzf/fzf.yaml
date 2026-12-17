@@ -127,8 +127,8 @@ pages:
           - |
             A collection of custom fzf-based scripts to interactively browse and
             act on files, Kubernetes resources, Jira work items, Vault secrets,
-            Alertmanager alerts, GitHub pull requests, issues and notifications
-            and the pi agents working on them.
+            Alertmanager alerts, GitHub pull requests, issues and notifications,
+            Slack conversations and messages and the pi agents working on them.
 
             - [dotfiles](https://github.com/ricoberger/dotfiles/tree/main/.local/bin)
 
@@ -156,7 +156,7 @@ pages:
           - "`Alt` + `c` - Mark selection to be copied"
           - "`Alt` + `m` - Mark selection to be moved"
           - "`Alt` + `p` - Paste copied / moved selection into the current directory"
-          - "`Alt` + `n`-  Create new file / directory"
+          - "`Alt` + `n` - Create new file / directory"
           - "`Alt` + `r` - Rename item under the cursor"
           - "`Alt` + `d` - Delete selection"
           - "`Alt` + `s` - Toggle sort order"
@@ -179,14 +179,16 @@ pages:
       - title: fzfk - Kubernetes
         items:
           - |
-            `fzfk <resource> [kubectl get args...]` - Browse Kubernetes
-            resources; the list refreshes every 5 seconds.
+            `fzfk <resource> [--issues] [kubectl get args...]` - Browse
+            Kubernetes resources; pass `-w` / `--watch` or toggle watch mode to
+            refresh every 5 seconds.
           - "`Enter` - Describe the resource under the cursor"
           - "`Alt` + `p` - Port-forward"
           - "`Alt` + `x` - Exec into container"
           - "`Alt` + `l` - Show container logs"
           - "`Alt` + `y` - Open manifest"
           - "`Alt` + `e` - Edit manifest"
+          - "`Alt` + `Enter` - Hand resource to `fzftasks`"
           - "`Alt` + `d` - Delete marked resources; the confirmation offers a force option (`--grace-period=0 --force`)"
           - "`Alt` + `w` - Enable / disable watch mode (refresh every 5 seconds)"
       - title: fzfjira - Jira
@@ -219,7 +221,6 @@ pages:
           - "`Alt` + `d` - Delete secret"
           - "`Alt` + `y` - Yank one field's value to the clipboard"
           - "`Alt` + `o` - Open secret / folder in the Vault web UI"
-          - "`Esc` - Go up one level (at the root, back to the mount picker)"
       - title: fzfalertmanager - Alertmanager
         items:
           - |
@@ -234,7 +235,6 @@ pages:
           - "`Alt` + `p` - Open the Grafana panel in the web browser (Grafana only)"
           - "`Alt` + `y` - Copy the alert source url (or the fingerprint) to the clipboard"
           - "`Alt` + `Enter` - Hand alert to `fzftasks`"
-          - "`Esc` - Back to the filters / alertmanagers list"
       - title: fzfgh - Notifications
         items:
           - |
@@ -264,8 +264,7 @@ pages:
           - "`Alt` + `q` - Request a review (suggested + assignable reviewers)"
           - "`Alt` + `d` - Browse pull request diff hunk-by-hunk in fzf (shows the hunk and its review threads with resolved state); `Alt` + `o` open in the web browser; `Alt` + `y` yank path to file; `Alt` + `r` reply to thread; `Alt` + `x` resolve / unresolve thread; `Alt` + `c` new thread on a line or range (nvim opens pre-filled with a `suggestion` block)"
           - "`Alt` + `s` - Show commits; `Enter` view commit details and diff; `Alt` + `o` open commit in the web browser; `Alt` + `y` copy commit sha to the clipboard"
-          - "`Alt` + `g` - Check out pull request into a git worktree at `~/.worktrees/<org>/<repo>/<branch>` and open it in a new Ghostty tab running nvim with the `:GitDiff` command (an existing worktree is reused and refreshed to the PR's current head)"
-          - "`Alt` + `Enter` - Hand pull request to fzftasks"
+          - "`Alt` + `Enter` - Hand pull request to `fzftasks`"
       - title: fzfgh - Issues
         items:
           - |
@@ -277,17 +276,63 @@ pages:
           - "`Alt` + `a` - Assign issue to me"
           - "`Alt` + `e` - Edit issue title / body"
           - "`Alt` + `c` - Add a comment"
-          - "`Alt` + `x` - Close the issue (completed / not planned / duplicate)"
+          - "`Alt` + `x` - Close the issue (completed / not planned / duplicate, optionally with a comment)"
+      - title: fzfslack - Conversations
+        items:
+          - |
+            `fzfslack` - Browse your Slack conversations (channels, group DMs,
+            DMs) sorted by recent activity; the list refreshes automatically.
+          - "`Enter` - List messages of the selected conversation"
+          - "`Alt` + `n` - Write a new message to the conversation"
+          - "`Alt` + `o` - Open conversation in the Slack app"
+          - "`Alt` + `m` - Mark conversation as read"
+      - title: fzfslack - Messages
+        items:
+          - |
+            Messages view opened after selecting a conversation in `fzfslack`.
+          - "`Enter` - Open message / thread read-only in nvim"
+          - "`Alt` + `r` - Reply in the selected message's thread"
+          - "`Alt` + `n` - Write a new message to the conversation"
+          - "`Alt` + `o` - Open message in the Slack app"
+          - "`Alt` + `y` - Copy message permalink to the clipboard"
+          - "`Alt` + `f` - Open a file attached to the message / thread"
+          - "`Alt` + `m` - Mark conversation as read"
+          - "`Alt` + `Enter` - Hand the message's thread to `fzftasks`"
+      - title: fzfslack - Search
+        items:
+          - |
+            `fzfslack search [query]` - Search messages across the workspace
+            using Slack's search modifiers.
+          - "`Enter` - Open the selected result read-only in nvim"
+          - "`Alt` + `o` - Open the message in the Slack app"
+          - "`Alt` + `y` - Copy the message permalink to the clipboard"
+          - "`Alt` + `Enter` - Hand the message's thread to `fzftasks`"
+      - title: fzfslack - Activity
+        items:
+          - |
+            `fzfslack activity` - Browse your Slack activity feed (mentions,
+            reactions, ...).
+          - "`Enter` - Open the referenced message / thread read-only in nvim"
+          - "`Alt` + `t` - Open the referenced message's thread (to reply with `Alt` + `r`)"
+          - "`Alt` + `o` - Open the message in the Slack app"
+          - "`Alt` + `y` - Copy the message permalink to the clipboard"
+          - "`Alt` + `m` - Mark the selected activity as read"
+          - "`Alt` + `u` - Toggle showing only unread activity"
+          - "`Alt` + `Enter` - Hand the referenced message's thread to `fzftasks`"
       - title: fzftasks - Tasks
         items:
           - |
-            `fzftasks` - Track work items (pull requests, Jira work items, alerts
-            and ad-hoc tasks) and the pi agents working on them. Each item has
-            its own pi session and workspace; agents run in the background and
-            the item moves to waiting when they finish.
-          - "`Enter` - Start a todo item (pick a prompt), open all other items in Ghostty with an interactive pi session"
-          - "`Alt` + `v` - View the item in its source (fzfgh, fzfjira, ...)"
-          - "`Alt` + `d` - Mark item as done"
-          - "`Alt` + `w` - Move a done item back to waiting"
-          - "`Alt` + `x` - Delete a done item, its session and workspace"
+            `fzftasks` - Track work items (pull requests, Jira work items,
+            alerts, Kubernetes resources, Slack threads and ad-hoc tasks) and
+            the pi agents working on them. Each item has its own pi session and
+            workspace; agents run in the background and the item moves to
+            waiting when they finish.
+          - '`Enter` - Start a todo item (pick a prompt or "Open"; `Alt` + `Enter` on a prompt runs it in the foreground), open all other items in Ghostty or Rex with an interactive pi session'
+          - "`Alt` + `s` - Switch the preview between summary and session transcript"
+          - "`Alt` + `v` - View the item in its source (fzfgh, fzfjira, fzfk, ...)"
+          - "`Alt` + `d` - Mark items as done"
+          - "`Alt` + `r` - Continue a waiting item in the background with a reply"
+          - "`Alt` + `w` - Move done items back to waiting"
+          - "`Alt` + `x` - Delete done items, their sessions and workspaces"
           - "`Alt` + `n` - New ad-hoc item"
+          - "`fzftasks worktrees` - Browse worktrees; `Alt` + `x` deletes other worktrees (branches are kept)"
