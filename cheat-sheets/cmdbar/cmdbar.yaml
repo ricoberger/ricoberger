@@ -30,12 +30,15 @@ pages:
           - "`Enter` - Run primary action"
           - "`Command` + `Enter` - Run secondary action"
           - "`Tab` / `Shift` + `Tab` - Cycle dropdown options"
+          - "`Command` + `y` - Toggle split-pane preview"
           - "`Command` + `,` - Open Settings"
           - "`Esc` - Go back one level or dismiss CmdBar"
       - title: AI
         items:
           - "`Enter` - Send message (Chat), run / auto-paste result (Quick Actions), or open conversation (History)"
           - "`Shift` + `Enter` - Insert newline (Chat)"
+          - "`Command` + `o` - Attach files (Chat)"
+          - "`Command` + `v` - Paste text, copied Finder files, or an image (Chat)"
           - "`Command` + `Enter` - Copy last reply (Chat) or copy result only (Quick Actions)"
           - "`Tab` / `Shift` + `Tab` - Cycle models (Chat)"
           - "`Command` + `Backspace` - Delete conversation (History)"
@@ -62,11 +65,13 @@ pages:
           - "`Command` + `Enter` - Join meeting link, or create event (in form)"
           - "`Tab` / `Shift` + `Tab` - Cycle date ranges"
           - "`Command` + `n` - Create new event"
+          - "`Command` + `y` - Toggle event preview"
       - title: Clipboard
         items:
           - "`Enter` - Auto-paste entry"
           - "`Command` + `Enter` - Copy entry only"
           - "`Command` + `Backspace` - Delete entry"
+          - "`Command` + `y` - Toggle entry preview"
       - title: Dictation
         items:
           - "`Enter` - Stop and auto-paste transcript"
@@ -82,10 +87,12 @@ pages:
         items:
           - "`Enter` - Open file or folder"
           - "`Command` + `Enter` - Reveal in Finder"
+          - "`Command` + `y` - Toggle file preview"
       - title: Generator
         items:
           - "`Enter` - Auto-paste generated value"
           - "`Command` + `Enter` - Copy generated value only"
+          - "`Tab` / `Shift` + `Tab` - Switch UUID version (`v4` / `v7`, UUID)"
           - "`Command` + `r` - Regenerate value"
       - title: Menu Bar
         items:
@@ -108,6 +115,7 @@ pages:
           - "`Command` + `Backspace` - Delete reminder"
           - "`Tab` / `Shift` + `Tab` - Cycle filters"
           - "`Command` + `n` - Create new reminder"
+          - "`Command` + `y` - Toggle reminder preview"
       - title: Safari
         items:
           - "`Enter` - Focus selected tab (Tabs) or open URL (Bookmarks / Reading List)"
@@ -118,11 +126,13 @@ pages:
           - "`Tab` / `Shift` + `Tab` - Cycle filters"
           - "`Command` + `r` - Refresh script"
           - "`Command` + `n` - Open script form"
+          - "`Command` + `y` - Toggle preview (when defined)"
       - title: Stocks
         items:
           - "`Enter` - View details / open in Yahoo Finance"
           - "`Command` + `Enter` - Open in Apple Stocks"
           - "`Tab` / `Shift` + `Tab` - Cycle chart ranges"
+          - "`Command` + `s` - Add / remove stock from watchlist"
           - "`Command` + `r` - Refresh quotes or chart"
       - title: System
         items:
@@ -131,6 +141,12 @@ pages:
         items:
           - "`Enter` - Start timer, or pause / resume active timer"
           - "`Command` + `Backspace` - Cancel active timer"
+      - title: Transform
+        items:
+          - "`Enter` - Auto-paste transformed output"
+          - "`Command` + `Enter` - Copy transformed output only"
+          - "`Shift` + `Enter` - Insert newline"
+          - "`Tab` / `Shift` + `Tab` - Switch Encode / Decode (Base64 & URL)"
       - title: Translator
         items:
           - "`Enter` - Auto-paste translation"
