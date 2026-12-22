@@ -31,6 +31,7 @@ pages:
           - "`Command` + `Enter` - Run secondary action"
           - "`Tab` / `Shift` + `Tab` - Cycle dropdown options"
           - "`Command` + `y` - Toggle split-pane preview"
+          - '`Command` + `s` - Toggle "Favorite" on selected command'
           - "`Command` + `,` - Open Settings"
           - "`Esc` - Go back one level or dismiss CmdBar"
       - title: AI
