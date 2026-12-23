@@ -82,6 +82,8 @@ pages:
           - "`R` - Replace more than one character, until `Esc` is pressed"
           - "`J` - Join line below to the current one with one space in between"
           - "`gJ` - Join line below to the current one without space in between"
+          - "`[` + `Space` - Add empty line above cursor"
+          - "`]` + `Space` - Add empty line below cursor"
           - "`gwip` - Reflow paragraph"
           - "`g~` - Switch case up to motion"
           - "`gu` - Change to lowercase up to motion"
