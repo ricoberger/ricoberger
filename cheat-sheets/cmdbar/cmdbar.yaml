@@ -42,6 +42,10 @@ pages:
           - "`Command` + `v` - Paste text, copied Finder files, or an image (Chat)"
           - "`Command` + `Enter` - Copy last reply (Chat) or copy result only (Quick Actions)"
           - "`Tab` / `Shift` + `Tab` - Cycle models (Chat)"
+          - "`Command` + `s` - Start / stop speaking the last assistant reply (Chat)"
+          - "`Command` + `d` - Start / stop dictation (Chat)"
+          - "`Command` + `r` - Restart dictation (Chat)"
+          - "`Tab` / `Shift` + `Tab` - Cycle Quick Switch languages (Dictation)"
           - "`Command` + `Backspace` - Delete conversation (History)"
       - title: Apps
         items:
@@ -73,6 +77,16 @@ pages:
           - "`Command` + `Enter` - Copy entry only"
           - "`Command` + `Backspace` - Delete entry"
           - "`Command` + `y` - Toggle entry preview"
+      - title: Developer Tools
+        items:
+          - "`Enter` - Auto-paste output, or save PNG (QR Code)"
+          - "`Command` + `Enter` - Copy output only, or copy PNG image (QR Code)"
+          - "`Shift` + `Enter` - Insert newline (Transforms, String Inspector, Regex Tester)"
+          - "`Tab` / `Shift` + `Tab` - Switch mode, UUID version, timezone, QR level, or Regex field"
+          - "`Command` + `o` - Pick file to hash (Hash)"
+          - "`Command` + `Backspace` - Clear selected file (Hash)"
+          - "`Command` + `r` - Regenerate value or refresh `now` (Timestamp / Cron)"
+          - "`Command` + `p` - Pick color from screen (Color Converter)"
       - title: Dictation
         items:
           - "`Enter` - Stop and auto-paste transcript"
@@ -89,22 +103,44 @@ pages:
           - "`Enter` - Open file or folder"
           - "`Command` + `Enter` - Reveal in Finder"
           - "`Command` + `y` - Toggle file preview"
-      - title: Generator
+      - title: Mail
         items:
-          - "`Enter` - Auto-paste generated value"
-          - "`Command` + `Enter` - Copy generated value only"
-          - "`Tab` / `Shift` + `Tab` - Switch UUID version (`v4` / `v7`, UUID)"
-          - "`Command` + `r` - Regenerate value"
+          - "`Enter` - Open message in Apple Mail"
+          - "`Command` + `Enter` - Toggle read / unread, or create draft (in form)"
+          - "`Command` + `Backspace` - Move message to Trash"
+          - "`Tab` / `Shift` + `Tab` - Cycle filters"
+          - "`Command` + `n` - Compose new email draft"
+          - "`Command` + `r` - Refresh messages"
+      - title: Maps
+        items:
+          - "`Enter` - Open place / route in Apple Maps, or calculate route (Directions)"
+          - "`Command` + `Enter` - Copy formatted address (Places) or route summary (Directions)"
+          - "`Tab` / `Shift` + `Tab` - Switch between Places and Directions"
+          - "`Command` + `d` - Get directions to selected place (Places)"
+          - "`Command` + `s` - Swap origin and destination (Directions)"
+          - "`Command` + `1`–`4` - Switch transport mode: Driving, Walking, Transit, Cycling (Directions)"
       - title: Menu Bar
         items:
           - "`Enter` - Trigger selected menu item"
           - "`Command` + `r` - Refresh menu bar items"
+      - title: Music
+        items:
+          - "`Enter` - Play selected song, playlist, album, or artist in background"
+          - "`Command` + `Enter` - Browse playlist, album, or artist tracks"
+          - "`Tab` / `Shift` + `Tab` - Cycle views (Playlists, Songs, Albums, Artists)"
+          - "`Command` + `r` - Refresh library"
       - title: Notes
         items:
           - "`Enter` - Open note in Apple Notes"
           - "`Tab` / `Shift` + `Tab` - Cycle folders"
           - "`Command` + `n` - Create new note"
           - "`Command` + `Enter` - Create note (in form)"
+      - title: Podcasts
+        items:
+          - "`Enter` - Open selected show or episode in Apple Podcasts"
+          - "`Command` + `Enter` - Browse selected show's episodes"
+          - "`Tab` / `Shift` + `Tab` - Cycle views (Shows, Episodes)"
+          - "`Command` + `r` - Refresh shows or episodes"
       - title: Quicklinks
         items:
           - "`Enter` - Open URL, deep link, or local path"
@@ -142,12 +178,6 @@ pages:
         items:
           - "`Enter` - Start timer, or pause / resume active timer"
           - "`Command` + `Backspace` - Cancel active timer"
-      - title: Transform
-        items:
-          - "`Enter` - Auto-paste transformed output"
-          - "`Command` + `Enter` - Copy transformed output only"
-          - "`Shift` + `Enter` - Insert newline"
-          - "`Tab` / `Shift` + `Tab` - Switch Encode / Decode (Base64 & URL)"
       - title: Translator
         items:
           - "`Enter` - Auto-paste translation"
@@ -155,6 +185,12 @@ pages:
           - "`Shift` + `Enter` - Insert newline"
           - "`Tab` / `Shift` + `Tab` - Cycle Quick Switch target languages"
           - "`Command` + `s` - Swap source and target languages"
+      - title: Weather
+        items:
+          - "`Enter` - View forecast details / open in Apple Weather"
+          - "`Command` + `Enter` - Copy weather summary"
+          - "`Command` + `s` - Save / remove location"
+          - "`Command` + `r` - Refresh weather forecasts"
       - title: Windows
         items:
           - "`Enter` - Apply window layout or focus selected window"
