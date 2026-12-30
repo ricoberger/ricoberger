@@ -40,6 +40,7 @@ pages:
           - "`Command` + `Space` - CmdBar"
           - "`Command` + `Option` + `c` - Clipboard history"
           - "`Command` + `Option` + `d` - Dictation"
+          - "`Command` + `Option` + `a` - AI chat"
       - title: Links
         items:
           - |
